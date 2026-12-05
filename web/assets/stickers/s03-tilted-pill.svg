@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 76" width="164" height="68">
+  <style>:root{--v-ink:#24201B;--v-hair:#B5A68A;--v-ivory:#FBFAF6;--v-oat:#EAE3D5;--v-clay:#B66A43;--v-clay-soft:#E9D3C3;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+  <g transform="rotate(-6 90 38)"><rect x="14" y="16" width="152" height="44" rx="22" fill="var(--v-gold)" stroke="var(--v-ink)" stroke-width="1.75"/><text x="90" y="44" text-anchor="middle" font-family="Archivo Black, sans-serif" font-weight="900" font-size="16" letter-spacing="0.03em" fill="var(--v-ink)">LOCAL-FIRST</text></g></svg>

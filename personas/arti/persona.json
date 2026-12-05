@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "arti",
+  "displayName": "Arti",
+  "description": "The default guest. Generic on purpose: rename her, rewrite her, replace the base, or add your own temporary modes.",
+  "language": "en",
+  "author": "the Mote project",
+  "base": [
+    "base/identity.md",
+    "base/relationship.md",
+    "base/response-style.md"
+  ],
+  "variants": [
+    {
+      "id": "study-mode",
+      "path": "modes/study-mode.md",
+      "displayName": "Study Mode",
+      "policy": "manual",
+      "priority": 10,
+      "description": "Example temporary overlay for source-grounded learning and next-step guidance."
+    },
+    {
+      "id": "exam-mode",
+      "path": "modes/exam-mode.md",
+      "displayName": "Exam Mode",
+      "policy": "manual",
+      "priority": 20,
+      "description": "Example temporary overlay for time-bounded exam preparation and gap-focused review."
+    }
+  ],
+  "overlays": []
+}

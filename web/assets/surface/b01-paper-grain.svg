@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+  <style>:root{--surface-base:#F4F0E7;--surface-ivory:#FBFAF6;--v-ink:#24201B;--v-hair:#B5A68A;--v-oat:#EAE3D5;--v-clay:#B66A43;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+
+  <defs>
+    <filter id="mote-paper-noise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="gray"/>
+    </filter>
+  </defs>
+  <rect width="400" height="220" fill="var(--surface-base)"/>
+  <rect width="400" height="220" filter="url(#mote-paper-noise)" opacity="0.09"/>
+  <path d="M0 110 H400" stroke="var(--v-hair)" stroke-width="0.7" opacity="0.45"/>
+</svg>

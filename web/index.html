@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f0e7" />
+    <title>Mote · 所有 AI，都是我的 AI | owner console</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Dela+Gothic+One&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Unbounded:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-theme="light" data-mode="showcase">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- =======================================================================
+         TOP GLOBAL NAVIGATION BAR
+         ======================================================================= -->
+    <nav class="topnav">
+      <div class="topnav-inner">
+        <button class="brand-link" id="brand-home" type="button" title="回到首页" aria-label="Mote home">
+          <svg class="brand-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 130" width="90" height="26" aria-hidden="true">
+            <path d="M22 104 V26 H44 L70 72 L96 26 H118 V104 H98 V56 L75 96 H65 L42 56 V104 Z" fill="var(--v-ink)"/>
+            <path d="M180 24 C208 24 228 41 228 65 C228 89 208 106 180 106 C152 106 132 89 132 65 C132 41 152 24 180 24 Z M180 43 C164 43 153 52 153 65 C153 78 164 87 180 87 C196 87 207 78 207 65 C207 52 196 43 180 43 Z" fill="var(--v-ink)" fill-rule="evenodd"/>
+            <path d="M168 65 C168 57 175 53 182 55 C189 57 191 64 187 70 C183 75 176 74 176 69" fill="none" stroke="var(--v-clay)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="180" cy="65" r="3.5" fill="var(--v-clay)"/>
+            <path d="M238 26 H322 V44 H291 V104 H269 V44 H238 Z" fill="var(--v-ink)"/>
+            <path d="M336 26 H414 V44 H358 V56 H404 V73 H358 V86 H416 V104 H336 Z" fill="var(--v-ink)"/>
+            <circle cx="432" cy="94" r="9.5" fill="var(--v-clay)"/>
+          </svg>
+          <span class="brand-sub mono">owner console</span>
+        </button>
+
+        <div class="mode-tabs" role="tablist" aria-label="Surface mode">
+          <button class="mode-tab active" id="mode-showcase" type="button" data-mode-btn="showcase" data-i18n="nav.showcase">
+            导览
+          </button>
+          <button class="mode-tab" id="mode-console" type="button" data-mode-btn="console" data-i18n="nav.console">
+            控制台
+          </button>
+        </div>
+
+        <div class="nav-right">
+          <span class="conn-pill" id="conn-pill">
+            <span class="conn-dot" id="connection-dot"></span>
+            <span id="connection-label" data-i18n="status.connecting">…</span>
+          </span>
+          <button class="icon-btn lang-btn mono" id="lang-toggle" type="button" aria-label="Switch language">
+            <span id="lang-label">EN</span>
+          </button>
+          <button class="icon-btn theme-icon-btn" id="theme-toggle" type="button" aria-label="切换暗色" title="切换暗色">
+            <svg id="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+            </svg>
+            <svg id="theme-icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- =======================================================================
+         VIEW 1 · 4-SCREEN COMPETITION SHOWCASE
+         ======================================================================= -->
+    <main class="view-section" id="view-showcase">
+      <div class="container">
+        <!-- SCREEN 1 · SEAMLESS LIGHT/DARK DEPTH COLLAGE HERO -->
+        <section class="hero-wrap">
+          <div class="hero-stage">
+            <!-- Subtle halftone & wave backdrops matching active theme -->
+            <img class="hero-halftone-tl" src="./assets/stickers/s22-corner-halftone-fade.svg" alt="" aria-hidden="true" />
+            <img class="hero-wave-tr" src="./assets/stickers/s21-corner-wave-stripes.svg" alt="" aria-hidden="true" />
+
+            <!-- Top Meta & Tilted Pointer Strip -->
+            <div class="hero-top-row">
+              <div class="hero-top-left">
+                <span class="pill-sticker pill-tilt-neg mono">LOCAL-FIRST MCP</span>
+                <span class="pill-sticker pill-leaf mono">6 SQLITE STORES</span>
+              </div>
+              <div class="hero-top-right">
+                <img class="hero-pointer-arrow" src="./assets/stickers/s18-bold-pointer-arrow.svg" alt="" aria-hidden="true" />
+                <div class="hero-note-pill">
+                  <span class="mono">A LITTLE THING THAT REMEMBERS</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Layer 1 (Top Editorial Copy, Zero Box Occlusion) -->
+            <div class="hero-editorial-top">
+              <h1 class="hero-h1" data-i18n="hero.h1">所有 AI，都是我的 AI。</h1>
+              <p class="hero-quote">Your AI changed. You didn’t.</p>
+
+              <!-- Capsule Action Bar -->
+              <div class="capsule-bar">
+                <span class="capsule-arrow" aria-hidden="true">↘</span>
+                <button class="capsule-btn capsule-primary" id="jump-relay" type="button" data-i18n="hero.ctaRelay">
+                  体验
+                </button>
+                <button class="capsule-btn capsule-accent" id="jump-console" type="button" data-i18n="hero.ctaConsole">
+                  打开控制台 ↗
+                </button>
+              </div>
+            </div>
+
+            <!-- Layer 2 (Bottom Depth Lockup: Peeking Mote nestled inside Giant MOTE) -->
+            <div class="hero-bottom-collage">
+              <div class="hero-giant-lockup" aria-hidden="true">
+                <span class="hero-giant-word">MOTE</span>
+                <span class="sticker-overlap sticker-clay mono">ALL AIS ARE MY AIS</span>
+                <span class="sticker-overlap sticker-gold mono">2026</span>
+              </div>
+
+              <button class="collage-mote-peek" id="poster-mote-btn" type="button" title="点一点逗小毛球" aria-label="Mote mascot">
+                <img id="poster-mote-img" src="./assets/mascot/mote-curious.svg" alt="Mote" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCREEN 2 · LIVE 20-SECOND CROSS-AI HANDOFF STAGE -->
+        <section class="sec-block" id="sec-relay">
+          <img class="sec-bg-halftone" src="./assets/stickers/s22-corner-halftone-fade.svg" alt="" aria-hidden="true" />
+
+          <div class="sec-header">
+            <div>
+              <span class="eyebrow-chip">02 / LIVE HANDOFF STAGE</span>
+              <h2 class="sec-h2" data-i18n="relay.title">AI 提议，你盖章。</h2>
+            </div>
+          </div>
+
+          <div class="relay-controls">
+            <div class="step-pills" id="relay-pills" role="tablist" aria-label="Relay steps">
+              <button class="step-pill active" type="button" data-step="0" data-i18n="relay.s0">0 初始</button>
+              <button class="step-pill" type="button" data-step="1" data-i18n="relay.s1">1 提议</button>
+              <button class="step-pill" type="button" data-step="2" data-i18n="relay.s2">2 盖章</button>
+              <button class="step-pill" type="button" data-step="3" data-i18n="relay.s3">3 撤回</button>
+            </div>
+            <button class="auto-play-btn" id="auto-relay-btn" type="button" data-i18n="relay.autoplay">
+              ▶ 演示
+            </button>
+          </div>
+
+          <div class="relay-stage">
+            <!-- LEFT: CLIENT A -->
+            <article class="client-box">
+              <div class="client-head">
+                <span class="client-name" data-i18n="relay.caName">小A</span>
+                <span class="status-chip" id="ca-chip">READY</span>
+              </div>
+              <label class="relay-input-wrap">
+                <span class="role mono" data-i18n="relay.userInputRole">小U → 小A</span>
+                <textarea id="relay-input" rows="2">小U 芒果海鲜过敏、只喝无糖冰美式，周五交操作系统课设。</textarea>
+              </label>
+              <button class="c-btn soft full-btn" id="btn-propose" type="button" data-i18n="relay.btnPropose">
+                ① 发起提议
+              </button>
+            </article>
+
+            <!-- CENTER: MOTE OWNER GATE -->
+            <article class="gate-box">
+              <div class="gate-mote-wrap">
+                <img id="gate-mote-img" src="./assets/mascot/mote-neutral.svg" alt="Mote gatekeeper" />
+                <div class="gate-state-text">
+                  <strong id="gate-title" data-i18n="relay.gateIdleTitle">Mote 守门中 · 等待提议</strong>
+                  <span id="gate-sub" class="muted" data-i18n="relay.gateIdleSub">没有任何模型可以绕过你静默写盘。</span>
+                </div>
+              </div>
+
+              <!-- Animated Single-Stroke Greek Meander Bridge -->
+              <svg class="meander-bridge" viewBox="0 0 360 40" fill="none" aria-hidden="true">
+                <path
+                  d="M8 20 H112 V8 H140 V32 H166 V14 H152 V22 H182 V8 H210 V32 H234 V20 H352"
+                  stroke="var(--v-hair)"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  opacity="0.45"
+                />
+                <path
+                  id="bridge-lit"
+                  class="bridge-lit-path"
+                  pathLength="1"
+                  d="M8 20 H112 V8 H140 V32 H166 V14 H152 V22 H182 V8 H210 V32 H234 V20 H352"
+                  stroke="var(--v-clay)"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="182" cy="8" r="4" fill="var(--v-gold)" stroke="var(--v-ink)" stroke-width="1.3" />
+              </svg>
+
+              <div class="candidate-slip muted" id="candidate-slip">
+                <svg class="stamp-seal" id="stamp-seal" viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="50" cy="50" r="42" fill="var(--v-leaf)" stroke="var(--v-ink)" stroke-width="2" />
+                  <circle cx="50" cy="50" r="34" fill="none" stroke="var(--v-olive)" stroke-width="1.3" stroke-dasharray="4 3" />
+                  <text x="50" y="47" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--v-ink)">OWNER</text>
+                  <text x="50" y="61" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="var(--v-clay)">VERIFIED</text>
+                </svg>
+                <div class="candidate-slip-top">
+                  <span>CANDIDATE SLIP · memory.sqlite</span>
+                  <span id="slip-status">IDLE</span>
+                </div>
+                <p class="candidate-text" id="candidate-text"></p>
+                <div class="gate-actions">
+                  <button class="gate-btn approve" id="btn-stamp" type="button" disabled data-i18n="relay.btnStamp">
+                    盖章
+                  </button>
+                  <button class="gate-btn revoke" id="btn-revoke" type="button" disabled data-i18n="relay.btnRevoke">
+                    撤回
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn-ghost-link" id="handoff-write-real" type="button" data-i18n="relay.writeReal">
+                写入本地 Vault →
+              </button>
+            </article>
+
+            <!-- RIGHT: CLIENT B -->
+            <article class="client-box">
+              <div class="client-head">
+                <span class="client-name" data-i18n="relay.cbName">小B</span>
+                <span class="status-chip" id="cb-chip">0 MATCH</span>
+              </div>
+              <div class="recall-card" id="cb-recall">
+                <span class="recall-kicker mono">memory.sqlite · RECALL</span>
+                <span id="cb-recall-body" data-i18n="relay.cbIdle">
+                  未盖章前绝不召回——Client B 对此条目保持 0 命中。
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SCREEN 3 · ALTERNATING STICKER-CARD ROWS WITH WAVE BACKDROPS (Ref #1/#2/#3) -->
+        <section class="sec-block sec-boundaries" id="sec-boundaries">
+          <img class="wave-backdrop wave-tr" src="./assets/stickers/s21-corner-wave-stripes.svg" alt="" aria-hidden="true" />
+          <img class="wave-backdrop wave-bl" src="./assets/stickers/s21-corner-wave-stripes.svg" alt="" aria-hidden="true" />
+
+          <div class="sec-header">
+            <div>
+              <span class="eyebrow-chip">03 / AUTHORITY BOUNDARIES</span>
+              <h2 class="sec-h2" data-i18n="bound.title">四层边界，绝不混杂。</h2>
+            </div>
+          </div>
+
+          <div class="sticker-schedule-list">
+            <!-- ROW 01 · Seal Left · Ivory -->
+            <article class="sticker-row row-ivory seal-left">
+              <div class="row-seal seal-scallop seal-leaf" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <path d="M 56.14 11.59 Q 60.00 7.00 63.86 11.59 Q 67.73 16.18 72.93 13.19 Q 78.13 10.20 80.19 15.83 Q 82.25 21.46 88.16 20.43 Q 94.07 19.40 94.08 25.40 Q 94.09 31.40 99.99 32.45 Q 105.90 33.50 103.86 39.14 Q 101.82 44.78 107.01 47.79 Q 112.19 50.80 108.35 55.40 Q 104.50 60.00 108.35 64.60 Q 112.19 69.20 107.01 72.21 Q 101.82 75.22 103.86 80.86 Q 105.90 86.50 99.99 87.55 Q 94.09 88.60 94.08 94.60 Q 94.07 100.60 88.16 99.57 Q 82.25 98.54 80.19 104.17 Q 78.13 109.80 72.93 106.81 Q 67.73 103.82 63.86 108.41 Q 60.00 113.00 56.14 108.41 Q 52.27 103.82 47.07 106.81 Q 41.87 109.80 39.81 104.17 Q 37.75 98.54 31.84 99.57 Q 25.93 100.60 25.92 94.60 Q 25.91 88.60 20.01 87.55 Q 14.10 86.50 16.14 80.86 Q 18.18 75.22 12.99 72.21 Q 7.81 69.20 11.65 64.60 Q 15.50 60.00 11.65 55.40 Q 7.81 50.80 12.99 47.79 Q 18.18 44.78 16.14 39.14 Q 14.10 33.50 20.01 32.45 Q 25.91 31.40 25.92 25.40 Q 25.93 19.40 31.84 20.43 Q 37.75 21.46 39.81 15.83 Q 41.87 10.20 47.07 13.19 Q 52.27 16.18 56.14 11.59 Z" fill="var(--v-leaf)" stroke="var(--v-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+                  <text x="60" y="54" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="13" fill="var(--v-ink)">STORE</text>
+                  <text x="60" y="76" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="var(--v-ink)">01</text>
+                </svg>
+              </div>
+              <img class="row-sparkle sparkle-tr" src="./assets/stickers/s04-corner-sparkle.svg" alt="" aria-hidden="true" />
+              <div class="row-poster-body">
+                <h3 data-i18n="bound.m1Title">只有你盖章的，才算长期记忆</h3>
+                <p class="row-sub mono" data-i18n="bound.m1Desc">memory.sqlite · AI 只能提议，修订与撤回全程留痕</p>
+              </div>
+              <span class="corner-pill pill-leaf mono">OWNER SIGNED</span>
+            </article>
+
+            <!-- ROW 02 · Seal Right · Gold Soft -->
+            <article class="sticker-row row-gold seal-right">
+              <img class="row-sparkle sparkle-tl" src="./assets/stickers/s04-corner-sparkle.svg" alt="" aria-hidden="true" />
+              <div class="row-poster-body">
+                <h3 data-i18n="bound.m2Title">临时冲刺状态，到期自动退场</h3>
+                <p class="row-sub mono" data-i18n="bound.m2Desc">current.sqlite · validUntil 时间窗，绝不污染长期事实</p>
+              </div>
+              <div class="row-seal seal-star" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <polygon points="60.0,6.0 66.9,29.8 83.4,11.3 79.3,35.8 102.2,26.3 87.9,46.5 112.6,48.0 91.0,60.0 112.6,72.0 87.9,73.5 102.2,93.7 79.3,84.2 83.4,108.7 66.9,90.2 60.0,114.0 53.1,90.2 36.6,108.7 40.7,84.2 17.8,93.7 32.1,73.5 7.4,72.0 29.0,60.0 7.4,48.0 32.1,46.5 17.8,26.3 40.7,35.8 36.6,11.3 53.1,29.8" fill="var(--v-clay-soft)" stroke="var(--v-ink)" stroke-width="1.8" stroke-linejoin="miter"/>
+                  <text x="60" y="67" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="var(--v-ink)">02</text>
+                </svg>
+              </div>
+              <span class="corner-pill pill-ivory mono">VALID UNTIL</span>
+            </article>
+
+            <!-- ROW 03 · Seal Left · Leaf Soft -->
+            <article class="sticker-row row-leaf seal-left">
+              <div class="row-seal seal-star" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <polygon points="60.0,6.0 66.9,29.8 83.4,11.3 79.3,35.8 102.2,26.3 87.9,46.5 112.6,48.0 91.0,60.0 112.6,72.0 87.9,73.5 102.2,93.7 79.3,84.2 83.4,108.7 66.9,90.2 60.0,114.0 53.1,90.2 36.6,108.7 40.7,84.2 17.8,93.7 32.1,73.5 7.4,72.0 29.0,60.0 7.4,48.0 32.1,46.5 17.8,26.3 40.7,35.8 36.6,11.3 53.1,29.8" fill="var(--v-gold)" stroke="var(--v-ink)" stroke-width="1.8" stroke-linejoin="miter"/>
+                  <text x="60" y="67" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="#1b1815">03</text>
+                </svg>
+              </div>
+              <img class="row-sparkle sparkle-tr" src="./assets/stickers/s04-corner-sparkle.svg" alt="" aria-hidden="true" />
+              <div class="row-poster-body">
+                <h3 data-i18n="bound.m3Title">多项目严隔离，探索必带证据</h3>
+                <p class="row-sub mono" data-i18n="bound.m3Desc">projects &amp; interests.sqlite · 课设、饮食与兴趣互不串台</p>
+              </div>
+              <span class="corner-pill pill-gold mono">SCOPED · EVIDENCE</span>
+            </article>
+
+            <!-- ROW 04 · Seal Right · Clay Soft -->
+            <article class="sticker-row row-clay seal-right">
+              <img class="row-sparkle sparkle-tl" src="./assets/stickers/s04-corner-sparkle.svg" alt="" aria-hidden="true" />
+              <div class="row-poster-body">
+                <h3 data-i18n="bound.m4Title">每晚自动写日记，整库校验备份</h3>
+                <p class="row-sub mono" data-i18n="bound.m4Desc">episodes &amp; continuity.sqlite · 五通道实盘 · SHA-256</p>
+              </div>
+              <div class="row-seal seal-scallop" aria-hidden="true">
+                <svg viewBox="0 0 120 120">
+                  <path d="M 56.14 11.59 Q 60.00 7.00 63.86 11.59 Q 67.73 16.18 72.93 13.19 Q 78.13 10.20 80.19 15.83 Q 82.25 21.46 88.16 20.43 Q 94.07 19.40 94.08 25.40 Q 94.09 31.40 99.99 32.45 Q 105.90 33.50 103.86 39.14 Q 101.82 44.78 107.01 47.79 Q 112.19 50.80 108.35 55.40 Q 104.50 60.00 108.35 64.60 Q 112.19 69.20 107.01 72.21 Q 101.82 75.22 103.86 80.86 Q 105.90 86.50 99.99 87.55 Q 94.09 88.60 94.08 94.60 Q 94.07 100.60 88.16 99.57 Q 82.25 98.54 80.19 104.17 Q 78.13 109.80 72.93 106.81 Q 67.73 103.82 63.86 108.41 Q 60.00 113.00 56.14 108.41 Q 52.27 103.82 47.07 106.81 Q 41.87 109.80 39.81 104.17 Q 37.75 98.54 31.84 99.57 Q 25.93 100.60 25.92 94.60 Q 25.91 88.60 20.01 87.55 Q 14.10 86.50 16.14 80.86 Q 18.18 75.22 12.99 72.21 Q 7.81 69.20 11.65 64.60 Q 15.50 60.00 11.65 55.40 Q 7.81 50.80 12.99 47.79 Q 18.18 44.78 16.14 39.14 Q 14.10 33.50 20.01 32.45 Q 25.91 31.40 25.92 25.40 Q 25.93 19.40 31.84 20.43 Q 37.75 21.46 39.81 15.83 Q 41.87 10.20 47.07 13.19 Q 52.27 16.18 56.14 11.59 Z" fill="var(--v-ivory)" stroke="var(--v-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+                  <text x="60" y="54" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12" fill="var(--v-ink)">VAULT</text>
+                  <text x="60" y="76" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="22" fill="var(--v-ink)">04</text>
+                </svg>
+              </div>
+              <span class="corner-pill pill-ivory mono">SHA-256 VERIFIED</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- SCREEN 4 · A DAY WITH MOTE (XIAOU'S 24H STORY) -->
+        <section class="sec-block sec-day" id="sec-day">
+          <div class="sec-header">
+            <div>
+              <span class="eyebrow-chip">04 / A DAY WITH MOTE</span>
+              <h2 class="sec-h2" data-i18n="day.title">小U 的一天</h2>
+            </div>
+          </div>
+
+          <div class="day-controls">
+            <div class="day-pills" id="day-pills" role="tablist" aria-label="A day with Mote timeline">
+              <button class="step-pill active" type="button" data-day-step="0" data-i18n="day.t0">22:00 导入</button>
+              <button class="step-pill" type="button" data-day-step="1" data-i18n="day.t1">08:30 自唤醒</button>
+              <button class="step-pill" type="button" data-day-step="2" data-i18n="day.t2">10:00 课设隔离</button>
+              <button class="step-pill" type="button" data-day-step="3" data-i18n="day.t3">12:15 饮食提醒</button>
+              <button class="step-pill" type="button" data-day-step="4" data-i18n="day.t4">15:30 黑客松</button>
+              <button class="step-pill" type="button" data-day-step="5" data-i18n="day.t5">20:30 新闻×召回</button>
+              <button class="step-pill" type="button" data-day-step="6" data-i18n="day.t6">23:30 写日记</button>
+            </div>
+            <button class="auto-play-btn" id="auto-day-btn" type="button" data-i18n="day.autoplay">▶ 演播</button>
+          </div>
+
+          <div class="day-stage" id="day-stage">
+            <article class="day-meta-card">
+              <div class="day-time-row">
+                <span class="day-clock mono" id="day-clock">DAY 1 · 22:00</span>
+                <span class="status-chip ok" id="day-channel">IMPORT · DIGEST</span>
+              </div>
+              <div class="day-mascot-row">
+                <img id="day-mote-img" src="./assets/mascot/mote-idea.svg" alt="Mote" />
+                <h3 class="day-scene-title" id="day-scene-title">旧 AI 导出 JSON → 一秒变成自己的 AI</h3>
+              </div>
+              <div class="day-cap-tags" id="day-cap-tags"></div>
+              <button class="c-btn approve day-cta-btn" id="day-open-import-btn" type="button" data-i18n="day.cta">
+                去控制台试 →
+              </button>
+            </article>
+
+            <article class="day-scene-card">
+              <img class="day-card-motif" src="./assets/motifs/10-vault-laurel-seal.svg" alt="" aria-hidden="true" />
+              <div class="day-scene-head">
+                <span class="mono day-actor" id="day-actor">小U × Mote · 从小A 一键迁徙</span>
+                <span class="mono day-scope-badge" id="day-scope-badge">SCOPE: GLOBAL</span>
+              </div>
+              <div class="day-dialogue" id="day-dialogue"></div>
+              <div class="day-trace-bar">
+                <span class="mono day-trace-text" id="day-trace-text"></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SCREEN 5 · LIGHT/DARK ADAPTIVE CLOSING CAPSULE BAND -->
+        <section class="closing-band">
+          <img class="closing-halftone" src="./assets/stickers/s22-corner-halftone-fade.svg" alt="" aria-hidden="true" />
+          <div class="closing-top">
+            <div>
+              <span class="eyebrow-chip">05 / LOCAL-FIRST ENTRY</span>
+              <h2 class="sec-h2" data-i18n="close.title">一行命令，或者直接用。</h2>
+            </div>
+            <img class="closing-mote" src="./assets/mascot/mote-bloom.svg" alt="Mote bloom" />
+          </div>
+
+          <div class="capsule-bar closing-capsule">
+            <span class="capsule-arrow" aria-hidden="true">↘</span>
+            <span class="capsule-label mono">CLI</span>
+            <code class="capsule-code" id="cli-command-text">npm run demo</code>
+            <button class="capsule-btn" id="copy-cli" type="button">COPY</button>
+            <button class="capsule-btn capsule-accent" id="open-console-bottom" type="button" data-i18n="close.launchBtn">
+              打开控制台 ↗
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =======================================================================
+         VIEW 2 · REAL / DEMO OWNER CONSOLE
+         ======================================================================= -->
+    <section class="view-section hidden" id="view-console">
+      <div class="console-shell">
+        <aside class="c-sidebar">
+          <div class="c-mote-card">
+            <img id="console-mascot" src="./assets/mascot/mote-neutral.svg" alt="Mote keeper" />
+            <div>
+              <div class="c-desk-title">Mote Desk</div>
+              <div id="keeper-note" class="c-desk-sub" data-i18n="console.keeperIdle">
+                6 个本地库已就绪
+              </div>
+            </div>
+          </div>
+
+          <nav class="c-nav" id="c-nav" aria-label="Product sections">
+            <button class="c-nav-btn active" type="button" data-nav="overview">
+              <span data-i18n="nav.overview">总览</span>
+              <span class="c-badge mono" id="cnt-overview">LIVE</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="memory">
+              <span data-i18n="nav.memory">长期记忆</span>
+              <span class="c-badge mono" id="cnt-memory">0</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="current">
+              <span data-i18n="nav.current">当前状态</span>
+              <span class="c-badge mono" id="cnt-current">0</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="projects">
+              <span data-i18n="nav.projects">项目</span>
+              <span class="c-badge mono" id="cnt-projects">0</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="interests">
+              <span data-i18n="nav.interests">兴趣与阅读</span>
+              <span class="c-badge mono" id="cnt-interests">0</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="timeline">
+              <span data-i18n="nav.timeline">时间线</span>
+              <span class="c-badge mono" id="cnt-timeline">0</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="continuity">
+              <span data-i18n="nav.continuity">连续性与日记</span>
+              <span class="c-badge mono" id="cnt-continuity">0</span>
+            </button>
+            <button class="c-nav-btn" type="button" data-nav="backup">
+              <span data-i18n="nav.backup">整库备份</span>
+              <span class="c-badge mono">SHA</span>
+            </button>
+          </nav>
+
+          <button class="c-btn soft full-btn" id="back-to-showcase" type="button" data-i18n="console.backShowcase">
+            ← 返回导览
+          </button>
+        </aside>
+
+        <main class="c-main">
+          <div class="c-main-head">
+            <div>
+              <p class="eyebrow mono">LOCAL · USER-OWNED · OWNER CONSOLE</p>
+              <h2 id="page-title">A little thing that remembers.</h2>
+            </div>
+            <div class="c-head-actions">
+              <span class="demo-banner-pill mono" id="demo-mode-pill" hidden data-i18n="status.demoMode">
+                DEMO
+              </span>
+              <button class="c-btn approve" id="open-import-btn" type="button" data-i18n="console.importBtn">导入 JSON</button>
+              <button class="c-btn soft" id="refresh" type="button" data-i18n="console.refresh">刷新</button>
+            </div>
+          </div>
+
+          <div id="view" class="console-view"></div>
+
+          <footer class="console-footer">
+            <span data-i18n="console.footer">
+              这里的所有数据都只保存在本机 Vault 中，除非你接入的某个客户端把经筛选后的上下文发给它的模型服务商。
+            </span>
+            <span class="mono" id="as-of"></span>
+          </footer>
+        </main>
+      </div>
+    </section>
+
+    <!-- Toast & Inline Modal Dialog -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <div id="modal-backdrop" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title">Edit</h3>
+        <form id="modal-form" class="stack-form">
+          <textarea id="modal-textarea" rows="4" required></textarea>
+          <div class="modal-actions">
+            <button class="c-btn soft" id="modal-cancel" type="button" data-i18n="modal.cancel">取消</button>
+            <button class="c-btn" id="modal-confirm" type="submit" data-i18n="modal.save">确认写入</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="import-modal-backdrop" class="modal-backdrop" hidden>
+      <div class="modal-card import-modal-card" role="dialog" aria-modal="true" aria-labelledby="import-modal-title">
+        <span class="eyebrow mono">ONE-CLICK PORTABLE MEMORY · /API/ACTION</span>
+        <h3 id="import-modal-title" data-i18n="import.title">导入旧 AI 导出 JSON · 一秒变成自己的 AI</h3>
+        <p class="muted import-desc" data-i18n="import.desc">
+          所有已确认偏好、限时状态、课程与饮食项目将真实写入本机 SQLite Vault；旧 AI 自己猜的建议（如“准备考研”）会留在 Memory 待审队列等你拍板。
+        </p>
+        <div class="import-toolbar">
+          <button class="c-btn soft" id="load-xiaou-sample" type="button" data-i18n="import.loadSample">
+            一键填入「小U 从小A 导出的 JSON」
+          </button>
+          <label class="c-btn soft file-btn">
+            <span data-i18n="import.uploadFile">选择本地 .json</span>
+            <input id="import-file-input" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+        <textarea
+          id="import-json-input"
+          class="import-json-area"
+          rows="9"
+          spellcheck="false"
+          data-i18n-placeholder="import.placeholder"
+          placeholder="粘贴旧 AI 导出的 JSON，或点击上方一键填入小U 的示例记忆包…"
+        ></textarea>
+        <div class="import-preview-summary mono" id="import-preview-summary"></div>
+        <div class="modal-actions">
+          <button class="c-btn soft" id="import-cancel" type="button" data-i18n="modal.cancel">取消</button>
+          <button class="c-btn approve" id="import-confirm" type="button" data-i18n="import.confirm">
+            盖月桂章 · 写入本地 Vault
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         CONSOLE VIEW TEMPLATES
+         ======================================================================= -->
+    <template id="overview-template">
+      <section class="stat-grid" id="stats"></section>
+      <section class="two-column">
+        <article class="archival-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow mono">TRY THE SPINE · /api/context</span>
+              <h3 data-i18n="overview.ctxTitle">测试召回</h3>
+            </div>
+            <img class="mini-motif" src="./assets/motifs/06-clay-oil-lamp.svg" alt="" aria-hidden="true" />
+          </div>
+          <form id="context-form" class="stack-form">
+            <div class="quick-prompt-row" id="quick-prompt-row">
+              <button
+                class="quick-chip"
+                type="button"
+                data-quick-query="小C，早八前帮我点一杯咖啡，提醒下今天有没有什么优惠"
+                data-quick-project=""
+                data-i18n="quick.coffee"
+              >
+                ☕ 咖啡
+              </button>
+              <button
+                class="quick-chip"
+                type="button"
+                data-quick-query="小B，今天操作系统实验课继续排查 os-lab 的死锁问题，代码风格要注意什么？"
+                data-quick-project="os-lab"
+                data-i18n="quick.os"
+              >
+                💻 操作系统
+              </button>
+              <button
+                class="quick-chip"
+                type="button"
+                data-quick-query="小C，中午去食堂吃饭帮我避开忌口并搭配一份营养建议"
+                data-quick-project="campus-diet"
+                data-i18n="quick.diet"
+              >
+                🥗 午饭
+              </button>
+            </div>
+            <label>
+              <span data-i18n="overview.ctxLabel">问题</span>
+              <textarea
+                name="query"
+                rows="3"
+                required
+                data-i18n-placeholder="overview.ctxPlaceholder"
+                placeholder="输入问题…"
+              ></textarea>
+            </label>
+            <div class="form-row">
+              <label><span data-i18n="overview.projectScope">Project</span><input name="project" placeholder="os-lab" /></label>
+              <label><span data-i18n="overview.domainScope">Domain</span><input name="domain" placeholder="optional" /></label>
+            </div>
+            <button class="c-btn" type="submit" data-i18n="overview.ctxBtn">运行</button>
+          </form>
+          <pre id="context-result" class="code-pre context-pre" hidden></pre>
+        </article>
+
+        <article class="archival-panel">
+          <span class="eyebrow mono">GUARDRAILS</span>
+          <h3 data-i18n="overview.boundaryTitle">四条底线</h3>
+          <ul class="boundary-list">
+            <li data-i18n="overview.b1">AI 提议绝不自动等于你的记忆。</li>
+            <li data-i18n="overview.b2">限时状态到期退场，绝不污染长期事实。</li>
+            <li data-i18n="overview.b3">经历与阅读绝不静默晋升为永久记忆。</li>
+            <li data-i18n="overview.b4">备份回执只校验真实本机恢复点。</li>
+          </ul>
+          <img class="panel-seal" src="./assets/motifs/10-vault-laurel-seal.svg" alt="" aria-hidden="true" />
+        </article>
+      </section>
+    </template>
+
+    <template id="memory-template">
+      <section class="two-column">
+        <article class="archival-panel">
+          <h3 data-i18n="memory.addTitle">写入一条 Owner 记忆</h3>
+          <form id="memory-form" class="stack-form">
+            <label>
+              <span data-i18n="memory.textLabel">记忆内容</span>
+              <textarea
+                name="body"
+                rows="3"
+                required
+                data-i18n-placeholder="memory.textPlaceholder"
+                placeholder="偏好、项目决策、或你想让所有 AI 记住的事实…"
+              ></textarea>
+            </label>
+            <div class="form-row">
+              <label>
+                <span data-i18n="memory.scopeLabel">作用域 Scope</span>
+                <select name="scope">
+                  <option value="global" data-i18n="memory.scopeGlobal">Global (全局)</option>
+                  <option value="project" data-i18n="memory.scopeProject">Project (按项目隔离)</option>
+                  <option value="domain" data-i18n="memory.scopeDomain">Domain (按领域隔离)</option>
+                </select>
+              </label>
+              <label id="memory-scope-id-wrap" hidden>
+                <span data-i18n="memory.scopeIdLabel">Scope ID</span>
+                <input name="scopeId" placeholder="finch" />
+              </label>
+            </div>
+            <button class="c-btn approve" type="submit" data-i18n="memory.saveBtn">盖章保存 Owner Memory</button>
+          </form>
+        </article>
+        <article class="archival-panel">
+          <h3 data-i18n="memory.lifeTitle">治理与生命周期</h3>
+          <p class="muted" data-i18n="memory.lifeDesc">
+            未盖章建议留在待审；已盖章记忆支持修订、封存或撤回。
+          </p>
+          <img class="mini-motif" src="./assets/motifs/05-minimal-amphora.svg" alt="" aria-hidden="true" />
+        </article>
+      </section>
+      <section id="memory-list" class="c-list"></section>
+    </template>
+
+    <template id="current-template">
+      <article class="archival-panel">
+        <h3 data-i18n="current.addTitle">新增一条近期状态</h3>
+        <form id="current-form" class="stack-form inline-form">
+          <label>
+            <span data-i18n="current.valLabel">状态内容</span>
+            <input name="value" required data-i18n-placeholder="current.valPlaceholder" placeholder="正在准备周末黑客松路演" />
+          </label>
+          <label><span data-i18n="current.untilLabel">有效期至（可选）</span><input name="validUntil" type="datetime-local" /></label>
+          <button class="c-btn" type="submit" data-i18n="current.addBtn">添加状态</button>
+        </form>
+      </article>
+      <section id="current-list" class="c-list"></section>
+    </template>
+
+    <template id="projects-template">
+      <article class="archival-panel">
+        <h3 data-i18n="projects.addTitle">创建项目</h3>
+        <form id="project-form" class="stack-form inline-form">
+          <label><span>ID</span><input name="projectId" required placeholder="finch" /></label>
+          <label><span data-i18n="projects.nameLabel">项目名称</span><input name="name" required placeholder="Project Finch" /></label>
+          <button class="c-btn" type="submit" data-i18n="projects.addBtn">创建项目</button>
+        </form>
+      </article>
+      <section id="project-list" class="c-list"></section>
+    </template>
+
+    <template id="interests-template">
+      <article class="archival-panel">
+        <h3 data-i18n="interests.addTitle">关注一个新主题</h3>
+        <form id="interest-form" class="stack-form inline-form">
+          <label><span data-i18n="interests.topicLabel">探索主题</span><input name="topic" required placeholder="Local-first AI memory protocols" /></label>
+          <label><span data-i18n="interests.qLabel">下一个问题（可选）</span><input name="nextQuestion" placeholder="optional" /></label>
+          <button class="c-btn" type="submit" data-i18n="interests.addBtn">开始关注</button>
+        </form>
+      </article>
+      <section id="interest-list" class="c-list"></section>
+    </template>
+
+    <template id="timeline-template">
+      <article class="archival-panel">
+        <h3 data-i18n="timeline.addTitle">记录一段经历</h3>
+        <form id="episode-form" class="stack-form">
+          <label>
+            <span data-i18n="timeline.epTitle">标题</span>
+            <input name="title" required data-i18n-placeholder="timeline.epTitlePh" placeholder="首次完成跨端 MCP 接力演示" />
+          </label>
+          <label>
+            <span data-i18n="timeline.epSum">摘要</span>
+            <textarea name="summary" rows="3" required data-i18n-placeholder="timeline.epSumPh" placeholder="用你自己的话记录发生了什么…"></textarea>
+          </label>
+          <button class="c-btn" type="submit" data-i18n="timeline.addBtn">写入时间线</button>
+        </form>
+      </article>
+      <section id="episode-list" class="c-list"></section>
+    </template>
+
+    <template id="continuity-template">
+      <section id="journal-list" class="c-list"></section>
+      <section id="continuity-list" class="c-list"></section>
+    </template>
+
+    <template id="backup-template">
+      <article class="archival-panel backup-card">
+        <div>
+          <h3 data-i18n="backup.cardTitle">生成一次整库校验备份</h3>
+          <p class="muted" data-i18n="backup.cardDesc">备份目录会生成在 Vault 同级旁路目录中，绝不污染原库。</p>
+        </div>
+        <button class="c-btn" id="backup-create" type="button" data-i18n="backup.btn">立即创建并校验</button>
+      </article>
+      <section id="backup-result" class="receipt-box" hidden></section>
+    </template>
+  </body>
+</html>

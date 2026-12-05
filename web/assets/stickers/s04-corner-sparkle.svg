@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="86" height="86">
+  <style>:root{--v-ink:#24201B;--v-hair:#B5A68A;--v-ivory:#FBFAF6;--v-oat:#EAE3D5;--v-clay:#B66A43;--v-clay-soft:#E9D3C3;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+  <path d="M50 8 C52 34 66 48 92 50 C66 52 52 66 50 92 C48 66 34 52 8 50 C34 48 48 34 50 8 Z" fill="var(--v-gold)" stroke="var(--v-ink)" stroke-width="1.75" stroke-linejoin="round"/><circle cx="50" cy="50" r="4" fill="var(--v-clay)"/></svg>

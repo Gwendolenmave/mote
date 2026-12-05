@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 130" width="420" height="118">
+  <style>:root{--v-ink:#1B1815;--v-ivory:#FBFAF6;--v-clay:#A85432;--v-clay-soft:#E9D3C3;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+
+  <!-- M: chiseled architectural serif-grotesque hybrid -->
+  <path d="M22 104 V26 H44 L70 72 L96 26 H118 V104 H98 V56 L75 96 H65 L42 56 V104 Z" fill="var(--v-ink)"/>
+  <!-- O: bold ring with subtle Ionic spiral cut & terracotta core -->
+  <path d="M180 24 C208 24 228 41 228 65 C228 89 208 106 180 106 C152 106 132 89 132 65 C132 41 152 24 180 24 Z M180 43 C164 43 153 52 153 65 C153 78 164 87 180 87 C196 87 207 78 207 65 C207 52 196 43 180 43 Z" fill="var(--v-ink)" fill-rule="evenodd"/>
+  <path d="M168 65 C168 57 175 53 182 55 C189 57 191 64 187 70 C183 75 176 74 176 69" fill="none" stroke="var(--v-clay)" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="180" cy="65" r="3.5" fill="var(--v-clay)"/>
+  <!-- T: monumental crossbar with tapered bevel -->
+  <path d="M238 26 H322 V44 H291 V104 H269 V44 H238 Z" fill="var(--v-ink)"/>
+  <!-- E: crisp modernist horizontal bars + terracotta terminal dot -->
+  <path d="M336 26 H414 V44 H358 V56 H404 V73 H358 V86 H416 V104 H336 Z" fill="var(--v-ink)"/>
+  <circle cx="432" cy="94" r="9.5" fill="var(--v-clay)"/>
+</svg>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 148" width="420" height="135">
+  <style>:root{--v-ink:#1B1815;--v-ivory:#FBFAF6;--v-clay:#A85432;--v-clay-soft:#E9D3C3;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+
+  <!-- Hard offset shadow layer -->
+  <g transform="translate(5 5)" fill="var(--v-ink)">
+    <path d="M24 114 V38 H48 L72 80 L96 38 H120 V114 H98 V69 L77 104 H67 L46 69 V114 Z"/>
+    <rect x="134" y="38" width="84" height="76" rx="38"/>
+    <path d="M230 38 H312 V58 H282 V114 H260 V58 H230 Z"/>
+    <path d="M324 38 H402 V57 H347 V67 H392 V84 H347 V95 H404 V114 H324 Z"/>
+  </g>
+  <!-- Crisp outlined letterforms -->
+  <path d="M24 114 V38 H48 L72 80 L96 38 H120 V114 H98 V69 L77 104 H67 L46 69 V114 Z" fill="var(--v-ivory)" stroke="var(--v-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M176 38 C201 38 218 53 218 76 C218 99 201 114 176 114 C151 114 134 99 134 76 C134 53 151 38 176 38 Z M176 58 C163 58 156 65 156 76 C156 87 163 94 176 94 C189 94 196 87 196 76 C196 65 189 58 176 58 Z" fill="var(--v-gold)" fill-rule="evenodd" stroke="var(--v-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M230 38 H312 V58 H282 V114 H260 V58 H230 Z" fill="var(--v-leaf)" stroke="var(--v-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M324 38 H402 V57 H347 V67 H392 V84 H347 V95 H404 V114 H324 Z" fill="var(--v-clay-soft)" stroke="var(--v-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Corner 4-point sparkle -->
+  <path d="M416 14 C417.5 26 424 32.5 436 34 C424 35.5 417.5 42 416 54 C414.5 42 408 35.5 396 34 C408 32.5 414.5 26 416 14 Z" fill="var(--v-gold)" stroke="var(--v-ink)" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Tilted mini pill badge -->
+  <g transform="rotate(-7 74 28)">
+    <rect x="26" y="14" width="96" height="26" rx="13" fill="var(--v-clay)" stroke="var(--v-ink)" stroke-width="1.8"/>
+    <text x="74" y="31" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="0.08em" fill="#FBFAF6">LOCAL MCP</text>
+  </g>
+</svg>

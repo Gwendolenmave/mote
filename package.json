@@ -1,0 +1,65 @@
+{
+  "name": "mote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mote: local-first, user-owned personal context infrastructure for portable AI continuity.",
+  "type": "module",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "bin": {
+    "mote": "bin/mote.mjs"
+  },
+  "files": [
+    "bin",
+    "mote-build",
+    "personas",
+    "README.md",
+    "README.zh-CN.md",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "mote:public-check": "node scripts/check-mote-candidate.mjs",
+    "mote:release": "node scripts/release-mote.mjs",
+    "mote:clean": "node -e \"require('node:fs').rmSync('mote-build',{recursive:true,force:true})\"",
+    "mote:build": "npm run mote:clean --silent && tsc -p tsconfig.mote.json",
+    "mote:test": "npm run mote:build --silent && node scripts/run-mote-tests.mjs",
+    "mote:check": "npm run mote:public-check --silent && npm run mote:test --silent",
+    "mote:context": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/context-main.js",
+    "mote:memory": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/memory-main.js",
+    "mote:episode": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/episode-main.js",
+    "mote:runtime": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/runtime-main.js",
+    "mote:journal": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/journal-main.js",
+    "mote": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/mote-main.js",
+    "mote:mcp": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/mcp-main.js",
+    "build": "npm run mote:build",
+    "test": "npm run mote:check && node scripts/handoff.mjs",
+    "demo": "npm run mote:build --silent && node scripts/handoff.mjs",
+    "owner": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/owner-main.js",
+    "client-config": "node scripts/client-config.mjs",
+    "ledger": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/ledger-main.js",
+    "mote:migrate-memory": "npm run mote:build --silent && node mote-build/adapters/migration/delos-memory-main.js",
+    "mote:migrate-memory-db": "npm run mote:build --silent && node mote-build/adapters/migration/delos-memory-db-main.js",
+    "mote:migrate-agora": "npm run mote:build --silent && node mote-build/adapters/migration/delos-agora-main.js",
+    "mote:migrate-current": "npm run mote:build --silent && node mote-build/adapters/migration/delos-current-main.js",
+    "mote:vault": "npm run mote:build --silent && node mote-build/adapters/backup/mote-vault-main.js",
+    "projects": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/project-main.js",
+    "semantic": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/semantic-main.js",
+    "timeline": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/timeline-main.js",
+    "continuity": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/continuity-main.js",
+    "scheduler": "npm run mote:build --silent && node mote-build/adapters/scheduler/scheduler-main.js",
+    "mote:migrate-episodes": "npm run mote:build --silent && node mote-build/adapters/migration/delos-episode-main.js",
+    "mote:migrate-continuity": "npm run mote:build --silent && node mote-build/adapters/migration/continuity-main.js",
+    "mote:web": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/web-main.js",
+    "prepack": "npm run mote:build --silent",
+    "mote:learn": "npm run mote:build --silent && node mote-build/adapters/runtime/mote/learning-main.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  }
+}

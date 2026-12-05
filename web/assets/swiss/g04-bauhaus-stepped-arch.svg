@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220">
+  <style>:root{--v-paper:#F4F0E7;--v-oat:#EAE3D5;--v-ink:#1B1815;--v-hair:#B5A68A;--v-clay:#A85432;--v-olive:#465238;}</style>
+  <path d="M36 196 V94 A68 68 0 0 1 172 94 V196 Z" fill="var(--v-ink)"/><path d="M172 196 V128 A68 68 0 0 1 240 196 Z" fill="var(--v-clay)"/><rect x="172" y="26" width="68" height="68" fill="var(--v-oat)" stroke="var(--v-ink)" stroke-width="1.5"/><circle cx="104" cy="94" r="22" fill="var(--v-paper)"/></svg>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 164" width="420" height="150">
+  <style>:root{--v-ink:#1B1815;--v-ivory:#FBFAF6;--v-clay:#A85432;--v-clay-soft:#E9D3C3;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+
+  <!-- Monumental ultra-condensed MOTE -->
+  <path d="M22 122 V16 H56 L74 74 L92 16 H126 V122 H100 V56 L82 110 H66 L48 56 V122 Z" fill="var(--v-ink)"/>
+  <path d="M188 14 C222 14 238 35 238 69 C238 103 222 124 188 124 C154 124 138 103 138 69 C138 35 154 14 188 14 Z M188 38 C172 38 166 49 166 69 C166 89 172 100 188 100 C204 100 210 89 210 69 C210 49 204 38 188 38 Z" fill="var(--v-ink)" fill-rule="evenodd"/>
+  <path d="M248 16 H338 V40 H307 V122 H279 V40 H248 Z" fill="var(--v-ink)"/>
+  <path d="M350 16 H434 V40 H378 V57 H424 V80 H378 V98 H436 V122 H350 Z" fill="var(--v-ink)"/>
+  <!-- Bilingual editorial rule & tagline -->
+  <line x1="22" y1="138" x2="436" y2="138" stroke="var(--v-clay)" stroke-width="1.5"/>
+  <text x="22" y="156" font-family="JetBrains Mono, monospace" font-size="10.5" letter-spacing="0.12em" fill="var(--v-ink)">A LITTLE THING THAT REMEMBERS</text>
+  <text x="436" y="156" text-anchor="end" font-family="Noto Serif SC, serif" font-size="11.5" letter-spacing="0.16em" fill="var(--v-clay)">记住你的本地记忆体</text>
+</svg>

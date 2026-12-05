@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice">
+  <style>:root{--surface-base:#F4F0E7;--surface-ivory:#FBFAF6;--v-ink:#24201B;--v-hair:#B5A68A;--v-oat:#EAE3D5;--v-clay:#B66A43;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+
+  <defs>
+    <pattern id="mote-draft-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0 H0 V32" fill="none" stroke="var(--v-hair)" stroke-width="0.65" opacity="0.48"/>
+      <circle cx="0" cy="0" r="0.9" fill="var(--v-hair)" opacity="0.7"/>
+    </pattern>
+    <pattern id="mote-draft-cross" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M64 59 V69 M59 64 H69" stroke="var(--v-clay)" stroke-width="1.15" stroke-linecap="round" opacity="0.68"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="220" fill="var(--surface-base)"/>
+  <rect width="400" height="220" fill="url(#mote-draft-grid)"/>
+  <rect width="400" height="220" fill="url(#mote-draft-cross)"/>
+</svg>

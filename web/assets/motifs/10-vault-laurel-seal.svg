@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="84" height="84">
+  <style>:root{--v-ink:#24201B;--v-hair:#B5A68A;--v-oat:#EAE3D5;--v-clay:#B66A43;--v-leaf:#C2CBA4;--v-gold:#E8CF72;--ink:#24201B;--clay:#B66A43;--laurel:#5B6645;--laurel-fill:#C2CBA4;--gold:#E8CF72;--paper:#F4F0E7;--ivory:#FBFAF6;--oat:#EAE3D5;}</style>
+  <circle cx="50" cy="50" r="36" fill="none" stroke="var(--v-ink)" stroke-width="1.5"/><circle cx="50" cy="50" r="29" fill="none" stroke="var(--v-hair)" stroke-width="1" stroke-dasharray="3 3"/><path d="M50 32 C60 39 61 54 50 64 C39 54 40 39 50 32 Z" fill="var(--v-leaf)" stroke="var(--v-ink)" stroke-width="1.5" stroke-linejoin="round"/><line x1="50" y1="36" x2="50" y2="62" stroke="var(--v-ink)" stroke-width="1.2"/></svg>

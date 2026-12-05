@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 70" width="154" height="64">
+  <style>:root{--v-ink:#1B1815;--v-ivory:#FBFAF6;--v-oat:#EAE3D5;--v-clay:#A85432;--v-clay-soft:#E9D3C3;--v-olive:#465238;--v-leaf:#C2CBA4;--v-gold:#E8CF72;}</style>
+  <rect x="10" y="14" width="150" height="42" rx="21" fill="var(--v-oat)" stroke="var(--v-ink)" stroke-width="1.75"/><text x="85" y="41" text-anchor="middle" font-family="Archivo Black, sans-serif" font-weight="900" font-size="16" letter-spacing="0.04em" fill="var(--v-olive)">SQLITE · 06</text></svg>
