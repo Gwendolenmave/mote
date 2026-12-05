@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "sourceCommit": "598a0e6bdb1593ef64b3c92868d344aeba0b37d9",
-  "fileCount": 293,
+  "sourceCommit": "79ea06cee5e39f7e0b1a7a67b6a822f4d8db8964",
+  "fileCount": 294,
   "files": [
     ".github/workflows/mote-ci.yml",
     ".gitignore",
@@ -295,6 +295,7 @@
     "web/assets/wordmarks/mote-wordmark-classical.svg",
     "web/assets/wordmarks/mote-wordmark-poster.svg",
     "web/assets/wordmarks/mote-wordmark-sticker.svg",
+    "web/assets/social/mote-home-card.jpg",
     "web/assets/PROVENANCE.md"
   ],
   "preflight": {
