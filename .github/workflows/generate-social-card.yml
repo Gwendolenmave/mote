@@ -1,0 +1,72 @@
+name: Generate Mote social card
+
+on:
+  push:
+    paths:
+      - ".github/workflows/generate-social-card.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.1"
+
+      - name: Capture homepage hero
+        shell: bash
+        run: |
+          python3 -m http.server 4173 --directory web >/tmp/mote-http.log 2>&1 &
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          cat > /tmp/capture.mjs <<'EOF'
+          import { chromium } from "playwright-core";
+          const browser = await chromium.launch({
+            executablePath: "/usr/bin/google-chrome",
+            headless: true,
+            args: ["--no-sandbox"],
+          });
+          const page = await browser.newPage({ viewport: { width: 2042, height: 943 }, deviceScaleFactor: 1 });
+          await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+          const hero = page.locator(".hero-stage");
+          await hero.screenshot({ path: "/tmp/mote-hero.png" });
+          await browser.close();
+          EOF
+          node /tmp/capture.mjs
+
+      - name: Fit hero into 1200x630 social card
+        shell: bash
+        run: |
+          python3 -m pip install --quiet pillow
+          mkdir -p web/assets/social
+          python3 - <<'PY'
+          from PIL import Image
+          src = Image.open("/tmp/mote-hero.png").convert("RGB")
+          ratio = 1200 / 630
+          canvas_h = round(src.width / ratio)
+          if canvas_h < src.height:
+              canvas_h = src.height
+              canvas_w = round(src.height * ratio)
+          else:
+              canvas_w = src.width
+          bg = Image.new("RGB", (canvas_w, canvas_h), (244, 241, 231))
+          x = (canvas_w - src.width) // 2
+          y = (canvas_h - src.height) // 2
+          bg.paste(src, (x, y))
+          card = bg.resize((1200, 630), Image.Resampling.LANCZOS)
+          card.save("web/assets/social/mote-home-card.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+          PY
+
+      - name: Commit generated card
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/assets/social/mote-home-card.jpg
+          git diff --cached --quiet && exit 0
+          git commit -m "assets: generate homepage social card"
+          git push
