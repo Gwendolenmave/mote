@@ -23,7 +23,7 @@ jobs:
         run: |
           python3 -m http.server 4173 --directory web >/tmp/mote-http.log 2>&1 &
           npm install --no-save --ignore-scripts playwright-core@1.57.0
-          cat > /tmp/capture.mjs <<'EOF'
+          cat > .mote-capture.mjs <<'EOF'
           import { chromium } from "playwright-core";
           const browser = await chromium.launch({
             executablePath: "/usr/bin/google-chrome",
@@ -36,7 +36,7 @@ jobs:
           await hero.screenshot({ path: "/tmp/mote-hero.png" });
           await browser.close();
           EOF
-          node /tmp/capture.mjs
+          node .mote-capture.mjs
 
       - name: Fit hero into 1200x630 social card
         shell: bash
