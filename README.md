@@ -9,7 +9,7 @@
 <p align="center">
   <a href="./README.zh-CN.md">简体中文</a>
   ·
-  <a href="./web/">Showcase</a>
+  <a href="https://gwendolenmave.github.io/mote/">Showcase</a>
   ·
   <a href="./docs/architecture.md">Architecture</a>
   ·
@@ -57,7 +57,7 @@ Mote does **not** quietly promote that guess into truth.
 | **Day 2 · 12:15** | **Campus lunch.** U asks what is safe at Canteen #2. | `Memory` supplies the permanent seafood/mango allergy rule while `Current` adds this week's expiring Vitamin-C focus. |
 | **Day 2 · 15:30** | **Lifecycle + Agora.** Mote discovers a nearby Local-First AI hackathon. | The match comes from U's AI/open-source interest and SQLite continuity work; the deadline is stored as an evidence-bound Reading Note rather than durable Memory. |
 | **Day 2 · 20:30** | **News × recall.** Tonight's brief contains an embedded-SQLite lock-splitting post and a Steam indie demo. | Timeline recall connects the SQLite article to yesterday's `os-lab` mutex/deadlock episode instead of treating the news as an isolated recommendation. |
-| **Day 2 · 23:30** | **Daily Journal + vault integrity.** U is done for the day. | The five-lane census becomes tonight's Journal, the unapproved grad-school guess remains isolated, and the six local SQLite ledgers are verified alongside a sibling backup. |
+| **Day 2 · 23:30** | **Daily Journal + vault integrity.** U is done for the day. | The five-lane census becomes tonight's Journal, the unapproved grad-school guess remains isolated, and the local user-owned SQLite authorities are verified alongside a sibling backup. |
 
 <img align="right" src="./web/assets/mascot/mote-idea.svg" alt="Mote with an idea" width="110" />
 

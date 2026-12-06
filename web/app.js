@@ -73,7 +73,7 @@
       "nav.timeline": "时间线",
       "nav.continuity": "连续性与日记",
       "nav.backup": "整库备份",
-      "console.keeperIdle": "6 个本地库已就绪",
+      "console.keeperIdle": "本地 Vault 已就绪",
       "console.importBtn": "导入 JSON",
       "console.backShowcase": "← 返回导览",
       "console.refresh": "刷新",
@@ -95,6 +95,8 @@
       "overview.projectScope": "Project",
       "overview.domainScope": "Domain",
       "overview.ctxBtn": "运行",
+      "ctx.cardView": "视图",
+      "ctx.jsonView": "JSON",
       "overview.boundaryTitle": "四条底线",
       "overview.b1": "AI 提议绝不自动等于你的记忆。",
       "overview.b2": "限时状态到期退场，绝不污染长期事实。",
@@ -171,7 +173,7 @@
       "relay.cbPending": "∅ 0 hits: candidate only. Blocked from Client B.",
       "relay.cbRecalled": "✓ Recalled now:",
       "relay.cbRevoked": "0 hits: retired by Owner across all clients.",
-      "bound.title": "Four ledgers. Zero blur.",
+      "bound.title": "Four boundaries. Zero blur.",
       "bound.m1Title": "Only what you sign enters durable memory",
       "bound.m1Desc": "memory.sqlite · AI proposes, you stamp; revisions & retirements stay auditable",
       "bound.m2Title": "Bounded sprints exit automatically on expiry",
@@ -201,7 +203,7 @@
       "nav.timeline": "Timeline",
       "nav.continuity": "Continuity",
       "nav.backup": "Backup",
-      "console.keeperIdle": "6 local ledgers ready",
+      "console.keeperIdle": "Local Vault ready",
       "console.importBtn": "Import JSON",
       "console.backShowcase": "← Showcase",
       "console.refresh": "Refresh",
@@ -223,6 +225,8 @@
       "overview.projectScope": "Project",
       "overview.domainScope": "Domain",
       "overview.ctxBtn": "Run",
+      "ctx.cardView": "Card",
+      "ctx.jsonView": "JSON",
       "overview.boundaryTitle": "Guardrails",
       "overview.b1": "Client suggestions never auto-promote into memory.",
       "overview.b2": "Current sprints exit at expiry instead of polluting facts.",
@@ -574,7 +578,7 @@
           },
           {
             role: "VAULT INTEGRITY · SHA-256",
-            lead: "6 个本地 SQLite 校验一致并完成旁路备份——明天换谁都能接上。",
+            lead: "本地用户所有的 SQLite authorities 校验一致并完成旁路备份——明天换谁都能接上。",
             tone: "normal",
           },
         ],
@@ -738,7 +742,7 @@
           },
           {
             role: "VAULT INTEGRITY · SHA-256",
-            lead: "All 6 SQLite ledgers verified alongside a sibling backup — ready for tomorrow.",
+            lead: "User-owned SQLite authorities verified alongside a sibling backup — ready for tomorrow.",
             tone: "normal",
           },
         ],
@@ -855,7 +859,9 @@
     dayAutoTimers: [],
     posterMoodIdx: 0,
     lastContextQuery: "",
+    lastContextScope: "",
     lastContextResult: null,
+    contextView: "card",
   };
 
   const POSTER_MOODS = ["curious", "happy", "idea", "bloom"];
@@ -1499,13 +1505,169 @@
     return payload;
   }
 
+  function recalcDemoCounts() {
+    const records = state.data.memory?.records || [];
+    state.data.counts = {
+      memories: records.length,
+      retrievableMemories: records.filter((r) => r.eligible && r.scope?.kind === "global").length,
+      interests: (state.data.interests || []).filter((i) => i.status === "active").length,
+      projects: (state.data.projects || []).filter((p) => p.status === "active").length,
+      episodes: (state.data.episodes || []).filter((e) => e.lifecycle === "active").length,
+      activities: (state.data.continuity?.activities || []).length,
+      journals: (state.data.continuity?.journals || []).length,
+    };
+  }
+
+  function runStaticDemoAction(domain, actionName, fields = {}) {
+    const now = new Date().toISOString();
+    const uid = () => Math.random().toString(16).slice(2, 8);
+    let out = { ok: true, mode: "static-demo" };
+
+    if (domain === "memory") {
+      const records = state.data.memory.records;
+      const target = records.find((x) => x.id === fields.memoryId);
+      if (actionName === "remember" || actionName === "propose") {
+        const isConfirmed = actionName === "remember";
+        const item = {
+          id: `mem-demo-${uid()}`,
+          body: String(fields.body || ""),
+          scope: fields.scope || { kind: "global" },
+          lifecycle: "active",
+          approvalState: isConfirmed ? "owner_confirmed" : "candidate",
+          eligible: isConfirmed,
+          eligibilityReason: isConfirmed ? "owner_confirmed" : "awaiting_owner_confirmation",
+          sealState: "unsealed",
+        };
+        records.unshift(item);
+        out.memoryId = item.id;
+      } else if (target) {
+        if (actionName === "confirm") {
+          target.approvalState = "owner_confirmed";
+          target.eligible = target.lifecycle === "active" && target.sealState !== "sealed";
+          target.eligibilityReason = "owner_confirmed";
+        } else if (actionName === "revise") {
+          target.body = String(fields.body || target.body);
+        } else if (actionName === "seal") {
+          target.sealState = "sealed";
+          target.eligible = false;
+          target.eligibilityReason = "sealed";
+        } else if (actionName === "unseal") {
+          target.sealState = "unsealed";
+          target.eligible = target.approvalState === "owner_confirmed" && target.lifecycle === "active";
+          target.eligibilityReason = target.eligible ? "owner_confirmed" : target.approvalState;
+        } else if (actionName === "retire") {
+          target.lifecycle = "retired";
+          target.eligible = false;
+          target.eligibilityReason = "retired";
+        }
+      }
+    } else if (domain === "current") {
+      const list = state.data.current;
+      if (actionName === "add") {
+        list.unshift({
+          id: `cur-demo-${uid()}`,
+          value: String(fields.value || ""),
+          validFrom: now,
+          validUntil: fields.validUntil || null,
+          lifecycle: "active",
+          activeNow: true,
+        });
+      } else if (actionName === "deactivate") {
+        const target = list.find((x) => x.id === fields.currentId);
+        if (target) {
+          target.lifecycle = "inactive";
+          target.activeNow = false;
+        }
+      }
+    } else if (domain === "projects") {
+      const list = state.data.projects;
+      const target = list.find((x) => x.projectId === fields.projectId);
+      if (actionName === "create" && !target) {
+        list.unshift({
+          projectId: String(fields.projectId || `proj-${uid()}`),
+          name: String(fields.name || fields.projectId || "Project"),
+          status: "active",
+          updatedAt: now,
+        });
+      } else if (target) {
+        if (actionName === "rename") target.name = String(fields.name || target.name);
+        if (actionName === "archive") target.status = "archived";
+        if (actionName === "reopen") target.status = "active";
+        target.updatedAt = now;
+      }
+    } else if (domain === "interests") {
+      const list = state.data.interests;
+      if (actionName === "follow") {
+        list.unshift({
+          id: `int-demo-${uid()}`,
+          topic: String(fields.topic || ""),
+          origin: { kind: "owner" },
+          status: "active",
+          nextQuestion: fields.nextQuestion || "",
+        });
+      } else {
+        const target = list.find((x) => x.id === fields.interestId);
+        if (target) {
+          if (actionName === "pause") target.status = "paused";
+          if (actionName === "resume") target.status = "active";
+          if (actionName === "abandon") target.status = "abandoned";
+        }
+      }
+    } else if (domain === "episodes") {
+      const list = state.data.episodes;
+      if (actionName === "add") {
+        list.unshift({
+          episodeId: `ep-demo-${uid()}`,
+          title: String(fields.title || ""),
+          summary: String(fields.summary || ""),
+          startedAt: now,
+          scope: fields.scope || { kind: "global" },
+          lifecycle: "active",
+          authority: "owner",
+          revision: 0,
+        });
+      } else {
+        const target = list.find((x) => x.episodeId === fields.episodeId);
+        if (target) {
+          if (actionName === "correct") {
+            target.summary = String(fields.summary || target.summary);
+            target.authority = "owner";
+            target.revision = (target.revision || 0) + 1;
+          } else if (actionName === "retire") {
+            target.lifecycle = "retired";
+          }
+        }
+      }
+    } else if (domain === "continuity") {
+      const target = (state.data.continuity?.activities || []).find((x) => x.activityId === fields.activityId);
+      if (target) {
+        target.lifecycle = { ...(target.lifecycle || {}), hidden: actionName === "hide" };
+      }
+    } else if (domain === "backup" && actionName === "create") {
+      out = {
+        ok: true,
+        result: {
+          backupPath: `.mote-backups/mote-demo-${now.slice(0, 10)}`,
+          verified: true,
+          scope: "user-owned SQLite authorities",
+          digest: `sha256:mote-demo-${uid()}a9f2`,
+          createdAt: now,
+        },
+      };
+    }
+
+    recalcDemoCounts();
+    updateSidebarBadges();
+    renderConsole();
+    return out;
+  }
+
   async function action(domain, actionName, fields = {}) {
     if (!state.connected) {
-      throw new Error(
-        state.lang === "zh"
-          ? "当前为离线静态预览，启动 `npm run mote:web` 后即可真实写入本地 Vault。"
-          : "Offline preview mode. Run `npm run mote:web` to write to your live local vault.",
-      );
+      const demoOut = runStaticDemoAction(domain, actionName, fields);
+      setKeeperMood("happy", state.lang === "zh" ? "演示状态已更新" : "Demo updated");
+      showToast(state.lang === "zh" ? "已在演示模式生效。" : "Updated in demo mode.");
+      return demoOut;
     }
     setKeeperMood("thinking", state.lang === "zh" ? "正在写入本地账本…" : "Appending to local ledger…");
     const payload = await request("/api/action", {
@@ -1527,9 +1689,141 @@
     return document.getElementById(`${name}-template`).content.cloneNode(true);
   }
 
+  function extractInspectorData(result) {
+    const rawMems =
+      result?.matchedMemories ||
+      result?.context?.memory?.memories ||
+      result?.context?.memory?.priors ||
+      result?.context?.memory?.fragments ||
+      [];
+    const memSeen = new Set();
+    const memories = [];
+    for (const m of rawMems) {
+      const text = String(m?.body || m?.content || m?.text || "").trim();
+      if (!text || memSeen.has(text)) continue;
+      memSeen.add(text);
+      memories.push(text);
+    }
+
+    const rawCur = result?.activeCurrent || result?.context?.current?.records || [];
+    const curSeen = new Set();
+    const current = [];
+    for (const c of rawCur) {
+      const text = String(c?.value || c?.body || "").trim();
+      if (!text || curSeen.has(text)) continue;
+      curSeen.add(text);
+      current.push(text);
+    }
+
+    const pendingCount = (state.data.memory?.records || []).filter(
+      (r) => r.approvalState === "candidate" && r.lifecycle === "active",
+    ).length;
+
+    return {
+      memories: memories.slice(0, 4),
+      current: current.slice(0, 3),
+      pendingCount,
+    };
+  }
+
+  function renderContextInspector(result, projectScope) {
+    const wrap = document.getElementById("context-inspector");
+    const metaNode = document.getElementById("inspector-meta");
+    const visual = document.getElementById("context-visual");
+    const output = document.getElementById("context-result");
+    if (!wrap || !visual || !output) return;
+
+    const { memories, current, pendingCount } = extractInspectorData(result);
+    wrap.hidden = false;
+    output.textContent = JSON.stringify(result, null, 2);
+
+    const scopeLabel = projectScope ? `project:${projectScope}` : "global";
+    if (metaNode) {
+      metaNode.textContent =
+        state.lang === "zh"
+          ? `${scopeLabel} · ${memories.length} 记忆 · ${current.length} 状态`
+          : `${scopeLabel} · ${memories.length} mem · ${current.length} current`;
+    }
+
+    visual.replaceChildren();
+
+    if (memories.length) {
+      visual.appendChild(
+        el("span", state.lang === "zh" ? "已注入新 AI 的长期记忆" : "DURABLE MEMORIES INJECTED", "ctx-group-label"),
+      );
+      for (const m of memories) {
+        visual.appendChild(el("div", `✓ ${m}`, "ctx-hit"));
+      }
+    } else {
+      visual.appendChild(
+        el(
+          "div",
+          state.lang === "zh"
+            ? "未命中关键词记忆；可先点击右上「导入 JSON」或换个预设试试。"
+            : "No keyword memory hits yet; import the sample JSON or try another preset.",
+          "ctx-current-hit",
+        ),
+      );
+    }
+
+    if (current.length) {
+      visual.appendChild(
+        el("span", state.lang === "zh" ? "当下限时状态" : "ACTIVE CURRENT FOCUS", "ctx-group-label"),
+      );
+      for (const c of current) {
+        visual.appendChild(el("div", `⏱ ${c}`, "ctx-current-hit"));
+      }
+    }
+
+    if (pendingCount > 0) {
+      const bar = el("div", undefined, "ctx-guard-bar");
+      bar.appendChild(
+        el(
+          "span",
+          state.lang === "zh"
+            ? `已拦截 ${pendingCount} 条待审猜想（未盖章绝不进入召回）`
+            : `Blocked ${pendingCount} pending guess(es) from recall`,
+        ),
+      );
+      const jumpBtn = el("button", state.lang === "zh" ? "去拍板 →" : "Review →", "ctx-guard-btn");
+      jumpBtn.type = "button";
+      jumpBtn.addEventListener("click", () => setMode("console", "memory"));
+      bar.appendChild(jumpBtn);
+      visual.appendChild(bar);
+    }
+
+    const syncViewTabs = () => {
+      const showJson = state.contextView === "json";
+      visual.hidden = showJson;
+      output.hidden = !showJson;
+      wrap.querySelectorAll("[data-ctx-view]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.ctxView === state.contextView);
+      });
+    };
+
+    wrap.querySelectorAll("[data-ctx-view]").forEach((btn) => {
+      btn.onclick = () => {
+        state.contextView = btn.dataset.ctxView === "json" ? "json" : "card";
+        syncViewTabs();
+      };
+    });
+
+    syncViewTabs();
+  }
+
   function renderOverview(view) {
     view.appendChild(template("overview"));
     const stats = document.getElementById("stats");
+    const statRoutes = {
+      memories: "memory",
+      retrievableMemories: "memory",
+      interests: "interests",
+      projects: "projects",
+      episodes: "timeline",
+      activities: "continuity",
+      journals: "continuity",
+      current: "current",
+    };
     const labels = state.lang === "zh"
       ? [
           ["memories", "记忆总数"],
@@ -1556,26 +1850,32 @@
       const val = key === "current"
         ? (state.data.current || []).filter((x) => x.activeNow).length
         : (state.data.counts?.[key] ?? 0);
-      const card = el("div", undefined, val > 0 ? "stat is-live" : "stat");
+      const card = el("button", undefined, val > 0 ? "stat is-live" : "stat");
+      card.type = "button";
       card.appendChild(el("strong", String(val)));
       card.appendChild(el("span", label));
+      card.addEventListener("click", () => setMode("console", statRoutes[key] || "overview"));
       stats.appendChild(card);
     }
 
     const contextForm = document.getElementById("context-form");
-    const output = document.getElementById("context-result");
-    if (state.lastContextQuery) {
-      contextForm.querySelector("textarea[name=query]").value = state.lastContextQuery;
+    const queryInput = contextForm.querySelector("textarea[name=query]");
+    const projectInput = contextForm.querySelector("input[name=project]");
+    if (state.lastContextQuery && queryInput) {
+      queryInput.value = state.lastContextQuery;
+    }
+    if (state.lastContextScope && projectInput) {
+      projectInput.value = state.lastContextScope;
     }
     if (state.lastContextResult !== null) {
-      output.hidden = false;
-      output.textContent = JSON.stringify(state.lastContextResult, null, 2);
+      renderContextInspector(state.lastContextResult, state.lastContextScope);
     }
 
     document.querySelectorAll("#quick-prompt-row .quick-chip").forEach((chip) => {
+      chip.classList.toggle("active", Boolean(state.lastContextQuery) && chip.dataset.quickQuery === state.lastContextQuery);
       chip.addEventListener("click", () => {
-        const queryInput = contextForm.querySelector("textarea[name=query]");
-        const projectInput = contextForm.querySelector("input[name=project]");
+        document.querySelectorAll("#quick-prompt-row .quick-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
         if (queryInput) queryInput.value = chip.dataset.quickQuery || "";
         if (projectInput) projectInput.value = chip.dataset.quickProject || "";
         contextForm.requestSubmit();
@@ -1586,12 +1886,13 @@
       event.preventDefault();
       const form = new FormData(event.currentTarget);
       const query = String(form.get("query") || "");
+      const projectId = String(form.get("project") || "").trim();
       state.lastContextQuery = query;
+      state.lastContextScope = projectId;
       const params = new URLSearchParams({ query });
-      if (form.get("project")) params.set("project", String(form.get("project")));
+      if (projectId) params.set("project", projectId);
       if (form.get("domain")) params.set("domain", String(form.get("domain")));
       if (!state.connected) {
-        const projectId = String(form.get("project") || "").trim();
         const preview = {
           mode: "static-demo-preview",
           query,
@@ -1607,8 +1908,7 @@
           ),
         };
         state.lastContextResult = preview;
-        output.hidden = false;
-        output.textContent = JSON.stringify(preview, null, 2);
+        renderContextInspector(preview, projectId);
         setKeeperMood("idea", state.lang === "zh" ? "演示信封已生成" : "Preview envelope built");
         return;
       }

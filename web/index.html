@@ -100,7 +100,7 @@
             <div class="hero-top-row">
               <div class="hero-top-left">
                 <span class="pill-sticker pill-tilt-neg mono">LOCAL-FIRST MCP</span>
-                <span class="pill-sticker pill-leaf mono">6 SQLITE STORES</span>
+                <span class="pill-sticker pill-leaf mono">USER-OWNED VAULT</span>
               </div>
               <div class="hero-top-right">
                 <img class="hero-pointer-arrow" src="./assets/stickers/s18-bold-pointer-arrow.svg" alt="" aria-hidden="true" />
@@ -425,7 +425,7 @@
             <div>
               <div class="c-desk-title">Mote Desk</div>
               <div id="keeper-note" class="c-desk-sub" data-i18n="console.keeperIdle">
-                6 个本地库已就绪
+                本地 Vault 已就绪
               </div>
             </div>
           </div>
@@ -607,7 +607,17 @@
             </div>
             <button class="c-btn" type="submit" data-i18n="overview.ctxBtn">运行</button>
           </form>
-          <pre id="context-result" class="code-pre context-pre" hidden></pre>
+          <div id="context-inspector" class="context-inspector" hidden>
+            <div class="inspector-head">
+              <span class="mono inspector-meta" id="inspector-meta">CONTEXT ENVELOPE</span>
+              <div class="inspector-tabs" role="tablist">
+                <button class="inspector-tab active" type="button" data-ctx-view="card" data-i18n="ctx.cardView">视图</button>
+                <button class="inspector-tab" type="button" data-ctx-view="json" data-i18n="ctx.jsonView">JSON</button>
+              </div>
+            </div>
+            <div id="context-visual" class="context-visual"></div>
+            <pre id="context-result" class="code-pre context-pre" hidden></pre>
+          </div>
         </article>
 
         <article class="archival-panel">

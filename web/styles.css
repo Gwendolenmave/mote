@@ -1520,11 +1520,27 @@ body[data-theme="dark"] .c-badge {
 }
 
 .stat {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
   border: 1px solid var(--hairline-strong);
   border-radius: 12px;
   padding: 13px 15px;
   background: var(--paper);
-  transition: border-color 0.16s var(--ease-hand), background-color 0.16s var(--ease-hand);
+  transition:
+    border-color 0.16s var(--ease-hand),
+    background-color 0.16s var(--ease-hand),
+    transform 0.14s var(--ease-hand);
+}
+
+.stat:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.stat:active {
+  transform: scale(0.98);
 }
 
 .stat strong {
@@ -2142,6 +2158,137 @@ body[data-theme="dark"] .day-card-motif {
 
 .quick-chip:active {
   transform: scale(0.97);
+}
+
+.quick-chip.active {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.context-inspector {
+  margin-top: 14px;
+  border: 1.25px solid var(--hairline-strong);
+  border-radius: 12px;
+  background: var(--ivory);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.inspector-meta {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.inspector-tabs {
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  padding: 2px;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.inspector-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  transition: background-color 0.14s var(--ease-hand), color 0.14s var(--ease-hand);
+}
+
+.inspector-tab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.context-visual {
+  display: grid;
+  gap: 8px;
+}
+
+.context-visual:empty {
+  display: none;
+}
+
+.ctx-group-label {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.ctx-hit {
+  background: var(--leaf-soft);
+  border: 1px solid var(--olive);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.ctx-current-hit {
+  background: var(--paper);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.ctx-guard-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--gold-soft);
+  border: 1px dashed var(--clay);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ctx-guard-btn {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: var(--ivory);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 0.12s var(--ease-hand);
+}
+
+.ctx-guard-btn:active {
+  transform: scale(0.96);
+}
+
+.context-inspector .code-pre {
+  margin-top: 0;
 }
 
 .import-modal-card {
