@@ -9,7 +9,7 @@
 <p align="center">
   <a href="./README.md">English</a>
   ·
-  <a href="./web/">产品展示</a>
+  <a href="https://gwendolenmave.github.io/mote/">产品展示</a>
   ·
   <a href="./docs/architecture.md">架构</a>
   ·
@@ -61,7 +61,7 @@ Mote **不会因为这句话听起来合理，就把它偷偷改写成事实。*
 | **Day 2 · 12:15** | **中午去二食堂。** 小 U 问什么能吃、又不踩雷。 | `Memory` 提供长期海鲜/芒果过敏规则，`Current` 再叠加“本周少蔬果、补维 C”这条会自动到期的近期状态。 |
 | **Day 2 · 15:30** | **Lifecycle + Agora 主动探索。** Mote 找到附近的 Local-First AI 黑客松。 | 推荐来自 AI/开源兴趣与 SQLite 连续性项目；报名截止时间作为有来源绑定的 Reading Note 保存，而不是污染长期 Memory。 |
 | **Day 2 · 20:30** | **科技 / Steam 新闻 × 旧经历召回。** 晚间 Brief 出现嵌入式 SQLite 锁拆分文章和独立游戏 Demo。 | Timeline Recall 把 SQLite 文章和昨晚 `os-lab` 的锁竞争排查 Episode 接起来，而不是只说一句“猜你喜欢”。 |
-| **Day 2 · 23:30** | **Daily Journal + Vault 完整性。** 小 U 睡觉了。 | 五通道真实账本生成今晚 Journal；未确认的“考研猜想”继续隔离；6 个本地 SQLite 完成校验并做旁路备份。 |
+| **Day 2 · 23:30** | **Daily Journal + Vault 完整性。** 小 U 睡觉了。 | 五通道真实账本生成今晚 Journal；未确认的“考研猜想”继续隔离；本地用户所有的 SQLite authorities 完成校验并做旁路备份。 |
 
 <img align="right" src="./web/assets/mascot/mote-idea.svg" alt="想到东西的小毛球" width="110" />
 
